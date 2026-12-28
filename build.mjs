@@ -777,8 +777,8 @@ function page(lang, id) {
   <meta property="og:locale" content="${locale}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${ASSETS}svg/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="${ASSETS}fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${ASSETS}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  ${cfg.adobeFonts ? `<link rel="stylesheet" href="https://use.typekit.net/${esc(cfg.adobeFonts)}.css">` : ''}
   <link rel="stylesheet" href="${ASSETS}style.css?v=${VER}">
   <script>document.documentElement.classList.add('js')</script>
   <script src="${ASSETS}app.js?v=${VER}" defer></script>

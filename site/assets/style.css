@@ -28,46 +28,13 @@
 /* 1. Base
    ========================================================================== */
 
-/* Titres : IvyPresto Display. Textes : Acumin Pro.
-   "Ivy" et "Acumin" = polices installées sur l’ordinateur.
-   "ivypresto-display" et "acumin-pro" = Adobe Fonts (adobeFonts dans content/site.json).
-   Inter = secours. */
+/* Titres : DM Serif Display. Textes : Inter. Notes : Caveat.
+   Polices libres (licence OFL), gardées dans assets/fonts : aucun service externe. */
 @font-face {
-  font-family: "Ivy";
-  src: local("IvyPrestoDisplay-SemiBold"), local("IvyPresto Display SemiBold");
-  font-weight: 400 700;
-}
-@font-face {
-  font-family: "Acumin";
-  src: local("AcuminPro-Regular"), local("Acumin Pro");
-  font-weight: 400;
-  ascent-override: 97%;
-  descent-override: 24%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Acumin";
-  src: local("AcuminPro-Medium"), local("Acumin Pro Medium");
-  font-weight: 500;
-  ascent-override: 97%;
-  descent-override: 24%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Acumin";
-  src: local("AcuminPro-Semibold"), local("Acumin Pro Semibold");
-  font-weight: 600;
-  ascent-override: 97%;
-  descent-override: 24%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Acumin";
-  src: local("AcuminPro-Bold"), local("Acumin Pro Bold");
-  font-weight: 700;
-  ascent-override: 97%;
-  descent-override: 24%;
-  line-gap-override: 0%;
+  font-family: "DM Serif Display";
+  src: url(fonts/dm-serif-display.woff2) format("woff2");
+  font-weight: 400 700;   /* une seule graisse : évite le faux gras */
+  font-display: swap;
 }
 @font-face {
   font-family: Inter;
@@ -84,8 +51,8 @@
 
 :root {
   /* Polices */
-  --font-title: Ivy, ivypresto-display, Inter, system-ui, sans-serif;
-  --font-text: Acumin, acumin-pro, Inter, system-ui, sans-serif;
+  --font-title: "DM Serif Display", Georgia, serif;
+  --font-text: Inter, system-ui, sans-serif;
   --font-hand: Caveat, cursive;
 
   /* Couleurs */
