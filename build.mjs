@@ -130,7 +130,7 @@ function page(lang, id) {
   /* En-tête et pied de page */
 
   const siteHeader = () => {
-    const section = ['home', 'contact'].includes(id) ? id : 'projets';
+    const section = ['home', 'contact', 'privacy'].includes(id) ? id : 'projets';
     const item = (target, text) => {
       const current = section === target;
       return `<a class="${bem('site-header__link', { current })}" href="${href(target)}"${id === target ? ' aria-current="page"' : ''}>${text}</a>`;
@@ -165,6 +165,7 @@ function page(lang, id) {
             <a class="site-footer__link" href="mailto:${cfg.email}">${cfg.email}</a>
             ${external(cfg.linkedin, 'LinkedIn')}
             ${cfg.behance ? external(cfg.behance, 'Behance') : ''}
+            <a class="site-footer__link" href="${href('privacy')}"${id === 'privacy' ? ' aria-current="page"' : ''}>${ui.privacy}</a>
             ${languages('footer')}
           </p>
         </div>
@@ -721,6 +722,31 @@ function page(lang, id) {
         </div>
       </div>`;
     },
+
+
+    // Dans les textes : {email}, {github} et {apd} deviennent des liens.
+    privacy() {
+      const texts = t.privacy;
+      const external = (url, name) => `<a class="legal__link" href="${url}" ${NEW_TAB}>${name}${hidden(ui.newTab)}</a>`;
+      const links = {
+        email: `<a class="legal__link" href="mailto:${cfg.email}">${cfg.email}</a>`,
+        github: external('https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub'),
+        apd: external('https://www.autoriteprotectiondonnees.be', 'autoriteprotectiondonnees.be'),
+      };
+      const paragraph = text => `<p>${esc(text).replace(/\{(\w+)\}/g, (_, name) => links[name])}</p>`;
+      return `
+      <article class="page-head page-head--contact container">
+        ${pageHeadRow(texts.h1, texts.intro)}
+        <div class="legal">
+          ${texts.sections.map(([title, paragraphs]) => `
+          <section class="legal__section">
+            <h2 class="legal__title">${esc(title)}</h2>
+            <div class="legal__text">${paragraphs.map(paragraph).join('')}</div>
+          </section>`).join('')}
+          <p class="legal__updated">${esc(texts.updated)}</p>
+        </div>
+      </article>`;
+    },
   };
 
 
@@ -728,7 +754,7 @@ function page(lang, id) {
 
   const [title, description] = t.meta[id];
   const pageUrl = l => base ? `${base}/${l}/${T[l].slugs[id]}.html` : `../${l}/${T[l].slugs[id]}.html`;
-  const shareImage = `${base ? base + '/' : '../'}assets/og/${lang}-${id}.jpg`;
+  const shareImage = `${base ? base + '/' : '../'}assets/og/${lang}-${id === 'privacy' ? 'home' : id}.jpg`;
   const locale = { fr: 'fr_BE', en: 'en_GB', es: 'es_ES' }[lang];
   const mainClass = 'page__main' + (['canalis', 'alba', 'quai'].includes(id) ? ` halo halo--page halo--${id}` : '');
 
@@ -789,4 +815,4 @@ fs.copyFileSync(new URL('src/style.css', import.meta.url), new URL('assets/style
 fs.copyFileSync(new URL('src/app.js', import.meta.url), new URL('assets/app.js', OUT));
 fs.writeFileSync(new URL('assets/svg/favicon.svg', OUT), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1d1d1f"/><path d="M8 9h16M16 9v15" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="23.5" cy="23" r="2.2" fill="#e8369c"/></svg>`);
 fs.writeFileSync(new URL('index.html', OUT), `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Tayane Higuet · UX/UI Designer</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>var l=(navigator.language||'fr').slice(0,2);location.replace((/^(en|es)$/.test(l)?l:'fr')+'/index.html')</script><noscript><meta http-equiv="refresh" content="0;url=fr/index.html"></noscript><p><a href="fr/index.html">Français</a> · <a href="en/index.html" lang="en">English</a> · <a href="es/index.html" lang="es">Español</a></p></html>`);
-console.log('OK : 24 pages');
+console.log('OK : 27 pages');
