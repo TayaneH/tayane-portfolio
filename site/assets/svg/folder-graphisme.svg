@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="432" height="360" viewBox="0 0 432 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Back" clip-path="url(#clip0_0_195)">
+<path id="Key visual (glisser une image)" d="M0 67.2C0 54.4 6.4 48 19.2 48H228C236 48 242.4 44.8 247.2 38.4L266.4 12C271.2 4 278.4 0 288 0H412.8C425.6 0 432 6.4 432 19.2V340.8C432 353.6 425.6 360 412.8 360H19.2C6.4 360 0 353.6 0 340.8V67.2Z" fill="url(#paint0_linear_0_195)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_195" x1="-51.84" y1="57.6" x2="246.503" y2="326.108" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F2B84B"/>
+<stop offset="1" stop-color="#E8369C"/>
+</linearGradient>
+<clipPath id="clip0_0_195">
+<rect width="432" height="360" fill="white"/>
+</clipPath>
+</defs>
+</svg>
