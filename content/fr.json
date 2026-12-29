@@ -1,6 +1,6 @@
 {
-"slugs":{"home":"index","projets":"projets","canalis":"canalis","alba":"alba","quai":"quai-bailens","logos":"logos","graphisme":"graphisme","contact":"contact","privacy":"confidentialite"},
-"ui":{"home":"Accueil","projects":"Projets","contact":"Contact","menu":"Menu","close":"Fermer","skip":"Aller au contenu","mainNav":"Navigation principale","language":"Langue","allProjects":"Tous les projets","seeProject":"Voir le projet","seeSite":"Voir le site","seeFull":"Voir la page entière","soon":"Bientôt","client":"Client","role":"Rôle","job":"UX/UI Designer · Belgique · FR EN ES","copy":"Dessiné au crayon, construit à l'écran.","compare":"Glissez pour comparer","sketch": "croquis", "compareAria":"Comparer le croquis et l'écran : flèches gauche et droite","newTab":"(nouvel onglet)","readCall":"Lire la conversation","privacy":"Confidentialité"},
+"slugs":{"home":"index","projets":"projets","canalis":"canalis","alba":"alba","quai":"quai-bailens","logos":"logos","graphisme":"graphisme","contact":"contact","privacy":"confidentialite","system":"design-system"},
+"ui":{"home":"Accueil","projects":"Projets","contact":"Contact","menu":"Menu","close":"Fermer","skip":"Aller au contenu","mainNav":"Navigation principale","language":"Langue","allProjects":"Tous les projets","seeProject":"Voir le projet","seeSite":"Voir le site","seeFull":"Voir la page entière","soon":"Bientôt","client":"Client","role":"Rôle","job":"UX/UI Designer · Belgique · FR EN ES","copy":"Dessiné au crayon, construit à l'écran.","compare":"Glissez pour comparer","sketch": "croquis", "compareAria":"Comparer le croquis et l'écran : flèches gauche et droite","newTab":"(nouvel onglet)","readCall":"Lire la conversation","privacy":"Confidentialité","system":"Design system"},
 "meta":{
  "home":["Tayane Higuet · UX/UI Designer en Belgique","Je conçois des sites web, des applications et des identités de marque. Ça commence toujours par un crayon."],
  "projets":["Projets · Tayane Higuet","Des sites, des apps, des logos et des objets réels. Tout commence au crayon."],
@@ -10,7 +10,8 @@
  "logos":["Logos · Tayane Higuet","Six marques, six univers. À chaque fois, une image simple dont on se souvient."],
  "graphisme":["Graphisme · Tayane Higuet","De l'écran à la rue : mes créations pour La Factoría Bike-In et ses projets."],
  "contact":["Contact · Tayane Higuet","Le plus simple : un message. Je parle français, anglais et espagnol."],
- "privacy":["Politique de confidentialité · Tayane Higuet", "Quelles données ce site utilise, pourquoi, et quels sont vos droits."]},
+ "privacy":["Politique de confidentialité · Tayane Higuet", "Quelles données ce site utilise, pourquoi, et quels sont vos droits."],
+ "system":["Design system · Tayane Higuet", "Les couleurs, la typographie, la grille et les composants qui construisent ce site."]},
 "folders":{"graphisme":["Graphisme","Bike-In · ENKbike · Adapta Biki"],"logo":["Logo","Canalís · KLTP · Quai-Bailen's · +3"],"web":["Sites web","Canalís · MWIN · Quai-Bailen's"],"apps":["Apps","AWE · Alba"],"more":"envie d'en voir plus ?","sheets":["Croquis.jpg","Wireframe.fig","Écran final.png"]},
 "home":{
  "h1":["Simple à utiliser.","Beau à regarder."],"intro":"Je conçois des sites web, des applications et des identités de marque.\nÇa commence toujours par un crayon.","cta":"Voir mes projets","cta2":"Me contacter","note":"glissez : du crayon à l'écran",
@@ -43,5 +44,33 @@
   ["Combien de temps ?", ["Sans projet commun, je supprime nos échanges au plus tard 12 mois après le dernier message. Si nous travaillons ensemble, je garde les documents nécessaires pendant la durée imposée par la loi."]],
   ["Qui y a accès ?", ["Je ne vends pas vos données et je ne les utilise pas pour de la publicité. Elles passent seulement par les services dont j'ai besoin : GitHub pour l'hébergement et Google (Gmail) pour les e-mails.", "Ces entreprises peuvent traiter des données aux États-Unis. Ces transferts sont encadrés par le Data Privacy Framework UE–États-Unis ou par les clauses contractuelles types de la Commission européenne."]],
   ["Cookies et liens externes", ["Ce site ne dépose aucun cookie. Il contient des liens vers d'autres sites, comme LinkedIn, qui ont leurs propres règles de confidentialité."]],
-  ["Vos droits", ["Vous pouvez demander à consulter, corriger, supprimer ou recevoir vos données, limiter leur utilisation ou vous y opposer. Écrivez-moi à {email} : je réponds dans un délai d'un mois.", "Vous pouvez aussi introduire une plainte auprès de l'Autorité de protection des données en Belgique : {apd}, ou auprès de l'autorité de votre pays."]]]}
+  ["Vos droits", ["Vous pouvez demander à consulter, corriger, supprimer ou recevoir vos données, limiter leur utilisation ou vous y opposer. Écrivez-moi à {email} : je réponds dans un délai d'un mois.", "Vous pouvez aussi introduire une plainte auprès de l'Autorité de protection des données en Belgique : {apd}, ou auprès de l'autorité de votre pays."]]]},
+"system":{
+ "h1":"Design system",
+ "intro":"Les couleurs, les textes et les pièces qui construisent ce site. Tout ce que vous voyez ici est réel : ce sont les mêmes styles que sur les autres pages.",
+ "nav":"Sections de la page",
+ "sections":{"principles": ["Principes", "Trois idées pour décider vite, et toujours dans le même sens."], "colors": ["Couleurs", "Du noir, des gris, et un seul rose pour attirer l'œil. Chaque projet apporte ensuite sa propre couleur."], "type": ["Typographie", "Une police pour les titres, une pour lire, une pour les notes au crayon. Huit tailles, plus celle du crayon."], "layout": ["Mise en page", "Une grille de 12 colonnes et quelques espaces qui reviennent partout."], "components": ["Composants", "Les pièces du site. Survolez-les, cliquez, ou parcourez-les au clavier."], "motion": ["Mouvement", "Discret et rapide. Tout ce qui bouge suit la même courbe."], "access": ["Accessibilité", "Un beau site doit d'abord fonctionner pour tout le monde."]},
+ "principles":[["Le crayon d'abord", "L'idée se dessine avant de passer à l'écran. Les notes manuscrites gardent cette trace."], ["Une chose à la fois", "Un message par section, une action principale, beaucoup d'espace autour."], ["Le projet au centre", "Le noir, le blanc et le gris restent calmes. La couleur vient des projets."]],
+ "groups":{"text": "Textes", "accent": "Accents", "surface": "Fonds et lignes", "project": "Projets"},
+ "colors":{"ink": ["Encre", "Titres, textes, boutons"], "ink-soft": ["Encre douce", "Textes longs, liens du pied de page"], "muted": ["Gris texte", "Introductions, légendes"], "grey": ["Gris clair", "Grands titres seulement"], "pink": ["Rose", "Décor, focus clavier, survol"], "pink-dark": ["Rose foncé", "Liens et petits titres"], "pencil": ["Crayon", "Notes manuscrites"], "white": ["Blanc", "Fond principal"], "surface": ["Gris de fond", "Sections alternées"], "line": ["Ligne", "Séparations, cadres"], "line-dark": ["Ligne foncée", "Lignes sur fond gris"]},
+ "contrast":"{n} : 1 sur blanc",
+ "sample":"Simple à utiliser.",
+ "fonts":{"title": "Titres", "text": "Textes, boutons, menus", "hand": "Notes au crayon"},
+ "sizes":{"page": "Titre de page", "hero": "Titre d'accueil", "title": "Titre de section", "subtitle": "Sous-titre", "lead": "Introduction", "body": "Texte courant", "small": "Petit texte", "tiny": "Étiquette", "hand": "Note au crayon"},
+ "grid":["Grille", "12 colonnes, marge de 40 px, gouttière de 16 px. Le contenu occupe les 10 colonnes du centre."],
+ "spaces":["Espaces", "Les plus utilisés, du plus petit au plus grand."],
+ "radius":["Arrondis", "28 px pour les cartes, tout rond pour les boutons."],
+ "breakpoints":["Écrans", "Quatre largeurs où la mise en page s'adapte."],
+ "screens":["Petit ordinateur : la note de l'accueil passe au-dessus de l'écran", "Petit ordinateur : moins d'espace, 2 colonnes", "Tablette : les textes passent l'un sous l'autre", "Mobile : une colonne, marge de 20 px"],
+ "states":["Normal", "Survol", "Clavier"],
+ "filterStates":["Choisi", "Normal"],
+ "components":{"button": ["Bouton", "Le noir pour l'action principale, le contour pour la suivante."], "states": ["États", "Un bouton réagit à la souris et reste visible au clavier."], "link": ["Lien", "Rose foncé, avec une flèche. ↗ annonce un nouvel onglet."], "tags": ["Étiquettes et filtres", "Une étiquette informe. Un filtre se clique."], "head": ["Titre de section", "Une ligne rose, puis deux lignes : l'idée en noir, la suite en gris."], "note": ["Note au crayon", "Une remarque courte, jamais une information indispensable."], "folder": ["Dossier", "Il s'ouvre au survol et montre le chemin du croquis à l'écran."], "card": ["Carte", "L'image grandit un peu au survol. La couleur vient du projet."], "compare": ["Curseur croquis / écran", "Il se déplace à la souris, au doigt ou avec les flèches du clavier."]},
+ "noteSample":"tout commence ici",
+ "headSample":["Méthode", ["Du croquis", "à l'écran."]],
+ "replay":"Rejouer",
+ "motionDemo":["Apparition", "Le bloc monte de 24 px et devient visible."],
+ "curve":"Courbe : départ rapide, arrivée douce",
+ "durations":[["0,2 s", "Changement de couleur"], ["0,4 s", "Image d'une carte"], ["0,5 s", "Feuilles d'un dossier"], ["0,6 s", "Apparition d'un bloc"], ["0,8 s", "Arrivée de l'ordinateur"]],
+ "reduced":"Si votre appareil demande moins d'animations, le site n'en montre aucune.",
+ "access":[["Contraste", "Les petits textes atteignent au moins 4,5 : 1, sur blanc comme sur gris."], ["Clavier", "Le menu, les cartes et le curseur s'utilisent sans souris. Un contour rose montre où vous êtes."], ["Toucher", "Les liens ont une zone tactile plus grande que leur texte."], ["Lecteurs d'écran", "Les images de projets sont décrites. Le décor est ignoré."], ["Langues", "Le site existe en français, en anglais et en espagnol."]]}
 }

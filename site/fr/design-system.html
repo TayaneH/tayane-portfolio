@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Design system · Tayane Higuet</title>
+    <meta name="description" content="Les couleurs, la typographie, la grille et les composants qui construisent ce site.">
+    <link rel="alternate" hreflang="fr" href="../fr/design-system.html"><link rel="alternate" hreflang="en" href="../en/design-system.html"><link rel="alternate" hreflang="es" href="../es/sistema-de-diseno.html">
+    <link rel="alternate" hreflang="x-default" href="../fr/design-system.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Design system · Tayane Higuet">
+    <meta property="og:description" content="Les couleurs, la typographie, la grille et les composants qui construisent ce site.">
+    <meta property="og:image" content="../assets/og/fr-home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_BE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../assets/svg/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/style.css?v=84a9310b">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="../assets/app.js?v=84a9310b" defer></script>
+  </head>
+  <body class="page">
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <path id="folder-shape" d="M0 151.2C0 138.4 6.4 132 19.2 132H144C152 132 158.4 135.2 163.2 141.6L180 163.2C184.8 169.6 191.2 172.8 199.2 172.8H412.8C425.6 172.8 432 179.2 432 192V340.8C432 353.6 425.6 360 412.8 360H19.2C6.4 360 0 353.6 0 340.8V151.2Z"/>
+        <clipPath id="folder-clip" clipPathUnits="objectBoundingBox"><use href="#folder-shape" transform="scale(.00231481 .00277778)"/></clipPath>
+      </defs>
+    </svg>
+    <header class="site-header">
+      <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="menu"><span class="site-header__burger-icon" aria-hidden="true"></span>Menu</button>
+      <nav class="site-header__menu" id="menu" aria-label="Navigation principale">
+        <a class="site-header__link" href="index.html">Accueil</a>
+        <a class="site-header__link" href="projets.html">Projets</a>
+        <a class="site-header__link" href="contact.html">Contact</a>
+        <span class="languages languages--header" role="group" aria-label="Langue">
+          <a class="languages__link languages__link--current" href="design-system.html" hreflang="fr" lang="fr" aria-current="true">FR</a><i class="languages__separator" aria-hidden="true">·</i><a class="languages__link" href="../en/design-system.html" hreflang="en" lang="en">EN</a><i class="languages__separator" aria-hidden="true">·</i><a class="languages__link" href="../es/sistema-de-diseno.html" hreflang="es" lang="es">ES</a>
+        </span>
+      </nav>
+    </header>
+    <main class="page__main" id="main">
+      <article>
+        <div class="page-head container">
+          <div class="page-head__row">
+            <h1 class="page-head__title">Design system</h1>
+            <p class="page-head__intro">Les couleurs, les textes et les pièces qui construisent ce site. Tout ce que vous voyez ici est réel : ce sont les mêmes styles que sur les autres pages.</p>
+          </div>
+          <nav class="system-nav" aria-label="Sections de la page">
+            <a class="system-nav__link" href="#principles">Principes</a><a class="system-nav__link" href="#colors">Couleurs</a><a class="system-nav__link" href="#type">Typographie</a><a class="system-nav__link" href="#layout">Mise en page</a><a class="system-nav__link" href="#components">Composants</a><a class="system-nav__link" href="#motion">Mouvement</a><a class="system-nav__link" href="#access">Accessibilité</a>
+          </nav>
+        </div>
+        <section class="system-section section" id="principles">
+          <div class="container container--content">
+            <header class="system-section__head">
+              <h2 class="system-section__title">Principes</h2>
+              <p class="system-section__intro">Trois idées pour décider vite, et toujours dans le même sens.</p>
+            </header>
+            <ul role="list" class="grid grid--three">
+              <li class="principle">
+                <h3 class="principle__title">Le crayon d’abord</h3>
+                <p class="principle__text">L’idée se dessine avant de passer à l’écran. Les notes manuscrites gardent cette trace.</p>
+              </li>
+              <li class="principle">
+                <h3 class="principle__title">Une chose à la fois</h3>
+                <p class="principle__text">Un message par section, une action principale, beaucoup d’espace autour.</p>
+              </li>
+              <li class="principle">
+                <h3 class="principle__title">Le projet au centre</h3>
+                <p class="principle__text">Le noir, le blanc et le gris restent calmes. La couleur vient des projets.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="system-section section" id="colors">
+          <div class="container container--content">
+            <header class="system-section__head">
+              <h2 class="system-section__title">Couleurs</h2>
+              <p class="system-section__intro">Du noir, des gris, et un seul rose pour attirer l’œil. Chaque projet apporte ensuite sa propre couleur.</p>
+            </header>
+            <div class="palette">
+              <h3 class="palette__title">Textes</h3>
+              <ul role="list" class="palette__list">
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#1d1d1f"></span>
+                  <b class="swatch__name">Encre</b>
+                  <code class="swatch__value">#1d1d1f</code>
+                  <span class="swatch__use">Titres, textes, boutons</span>
+                  <span class="swatch__use">16,8 : 1 sur blanc</span>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#424245"></span>
+                  <b class="swatch__name">Encre douce</b>
+                  <code class="swatch__value">#424245</code>
+                  <span class="swatch__use">Textes longs, liens du pied de page</span>
+                  <span class="swatch__use">10,0 : 1 sur blanc</span>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#6e6e73"></span>
+                  <b class="swatch__name">Gris texte</b>
+                  <code class="swatch__value">#6e6e73</code>
+                  <span class="swatch__use">Introductions, légendes</span>
+                  <span class="swatch__use">5,0 : 1 sur blanc</span>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#86868b"></span>
+                  <b class="swatch__name">Gris clair</b>
+                  <code class="swatch__value">#86868b</code>
+                  <span class="swatch__use">Grands titres seulement</span>
+                  <span class="swatch__use">3,6 : 1 sur blanc</span>
+                </li></ul>
+            </div>
+            <div class="palette">
+              <h3 class="palette__title">Accents</h3>
+              <ul role="list" class="palette__list">
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#e8369c"></span>
+                  <b class="swatch__name">Rose</b>
+                  <code class="swatch__value">#e8369c</code>
+                  <span class="swatch__use">Décor, focus clavier, survol</span>
+                  <span class="swatch__use">3,8 : 1 sur blanc</span>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#c2167f"></span>
+                  <b class="swatch__name">Rose foncé</b>
+                  <code class="swatch__value">#c2167f</code>
+                  <span class="swatch__use">Liens et petits titres</span>
+                  <span class="swatch__use">5,6 : 1 sur blanc</span>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#6e6a66"></span>
+                  <b class="swatch__name">Crayon</b>
+                  <code class="swatch__value">#6e6a66</code>
+                  <span class="swatch__use">Notes manuscrites</span>
+                  <span class="swatch__use">5,3 : 1 sur blanc</span>
+                </li></ul>
+            </div>
+            <div class="palette">
+              <h3 class="palette__title">Fonds et lignes</h3>
+              <ul role="list" class="palette__list">
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#ffffff"></span>
+                  <b class="swatch__name">Blanc</b>
+                  <code class="swatch__value">#ffffff</code>
+                  <span class="swatch__use">Fond principal</span>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#f5f5f7"></span>
+                  <b class="swatch__name">Gris de fond</b>
+                  <code class="swatch__value">#f5f5f7</code>
+                  <span class="swatch__use">Sections alternées</span>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#e5e5ea"></span>
+                  <b class="swatch__name">Ligne</b>
+                  <code class="swatch__value">#e5e5ea</code>
+                  <span class="swatch__use">Séparations, cadres</span>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#d2d2d7"></span>
+                  <b class="swatch__name">Ligne foncée</b>
+                  <code class="swatch__value">#d2d2d7</code>
+                  <span class="swatch__use">Lignes sur fond gris</span>
+                </li></ul>
+            </div>
+            <div class="palette">
+              <h3 class="palette__title">Projets</h3>
+              <ul role="list" class="palette__list">
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#f2d98b"></span>
+                  <b class="swatch__name">Canalís</b>
+                  <code class="swatch__value">#f2d98b</code>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#c9e9ec"></span>
+                  <b class="swatch__name">Alba</b>
+                  <code class="swatch__value">#c9e9ec</code>
+                </li>
+                <li class="swatch">
+                  <span class="swatch__color" style="background:#e9c7a4"></span>
+                  <b class="swatch__name">Quai-Bailen’s</b>
+                  <code class="swatch__value">#e9c7a4</code>
+                </li></ul>
+            </div>
+          </div>
+        </section>
+        <section class="system-section section" id="type">
+          <div class="container container--content">
+            <header class="system-section__head">
+              <h2 class="system-section__title">Typographie</h2>
+              <p class="system-section__intro">Une police pour les titres, une pour lire, une pour les notes au crayon. Huit tailles, plus celle du crayon.</p>
+            </header>
+            <ul role="list" class="grid grid--three">
+              <li class="specimen">
+                <p class="specimen__sample specimen__sample--title">Simple à utiliser.</p>
+                <p><b class="specimen__name">DM Serif Display</b> Titres</p>
+              </li>
+              <li class="specimen">
+                <p class="specimen__sample specimen__sample--text">Simple à utiliser.</p>
+                <p><b class="specimen__name">Inter</b> Textes, boutons, menus</p>
+              </li>
+              <li class="specimen">
+                <p class="specimen__sample specimen__sample--hand">Simple à utiliser.</p>
+                <p><b class="specimen__name">Caveat</b> Notes au crayon</p>
+              </li>
+            </ul>
+            <dl class="type-scale">
+              <div class="type-scale__row">
+                <dt class="type-scale__sample type-scale__sample--page">Titre de page</dt>
+                <dd class="type-scale__value">44–80 px</dd>
+              </div>
+              <div class="type-scale__row">
+                <dt class="type-scale__sample type-scale__sample--hero">Titre d’accueil</dt>
+                <dd class="type-scale__value">34–60 px</dd>
+              </div>
+              <div class="type-scale__row">
+                <dt class="type-scale__sample type-scale__sample--title">Titre de section</dt>
+                <dd class="type-scale__value">27–40 px</dd>
+              </div>
+              <div class="type-scale__row">
+                <dt class="type-scale__sample type-scale__sample--subtitle">Sous-titre</dt>
+                <dd class="type-scale__value">20–24 px</dd>
+              </div>
+              <div class="type-scale__row">
+                <dt class="type-scale__sample type-scale__sample--lead">Introduction</dt>
+                <dd class="type-scale__value">18 px</dd>
+              </div>
+              <div class="type-scale__row">
+                <dt class="type-scale__sample type-scale__sample--body">Texte courant</dt>
+                <dd class="type-scale__value">15 px</dd>
+              </div>
+              <div class="type-scale__row">
+                <dt class="type-scale__sample type-scale__sample--small">Petit texte</dt>
+                <dd class="type-scale__value">14 px</dd>
+              </div>
+              <div class="type-scale__row">
+                <dt class="type-scale__sample type-scale__sample--tiny">Étiquette</dt>
+                <dd class="type-scale__value">12 px</dd>
+              </div>
+              <div class="type-scale__row">
+                <dt class="type-scale__sample type-scale__sample--hand">Note au crayon</dt>
+                <dd class="type-scale__value">21–23 px</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <section class="system-section section" id="layout">
+          <div class="container container--content">
+            <header class="system-section__head">
+              <h2 class="system-section__title">Mise en page</h2>
+              <p class="system-section__intro">Une grille de 12 colonnes et quelques espaces qui reviennent partout.</p>
+            </header>
+            <div class="topic">
+              <h3 class="topic__title">Grille</h3>
+              <p class="topic__text">12 colonnes, marge de 40 px, gouttière de 16 px. Le contenu occupe les 10 colonnes du centre.</p>
+              <div class="columns" aria-hidden="true"><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span><span class="columns__item"></span></div>
+            </div>
+            <div class="grid grid--two system-section__pair">
+              <div class="topic">
+                <h3 class="topic__title">Espaces</h3>
+                <p class="topic__text">Les plus utilisés, du plus petit au plus grand.</p>
+                <ul role="list" class="spaces"><li class="spaces__item"><span class="spaces__value">8</span><span class="spaces__bar" style="width:8px"></span></li><li class="spaces__item"><span class="spaces__value">16</span><span class="spaces__bar" style="width:16px"></span></li><li class="spaces__item"><span class="spaces__value">24</span><span class="spaces__bar" style="width:24px"></span></li><li class="spaces__item"><span class="spaces__value">32</span><span class="spaces__bar" style="width:32px"></span></li><li class="spaces__item"><span class="spaces__value">40</span><span class="spaces__bar" style="width:40px"></span></li><li class="spaces__item"><span class="spaces__value">48</span><span class="spaces__bar" style="width:48px"></span></li><li class="spaces__item"><span class="spaces__value">64</span><span class="spaces__bar" style="width:64px"></span></li><li class="spaces__item"><span class="spaces__value">80</span><span class="spaces__bar" style="width:80px"></span></li><li class="spaces__item"><span class="spaces__value">104</span><span class="spaces__bar" style="width:104px"></span></li></ul>
+              </div>
+              <div class="topic">
+                <h3 class="topic__title">Arrondis</h3>
+                <p class="topic__text">28 px pour les cartes, tout rond pour les boutons.</p>
+                <div class="corners" aria-hidden="true"><span class="corners__item"></span><span class="corners__item corners__item--round"></span></div>
+              </div>
+            </div>
+            <div class="topic">
+              <h3 class="topic__title">Écrans</h3>
+              <p class="topic__text">Quatre largeurs où la mise en page s’adapte.</p>
+              <dl class="facts">
+                <div class="facts__row"><dt class="facts__name">≤ 1319 px</dt><dd class="facts__text">Petit ordinateur : la note de l’accueil passe au-dessus de l’écran</dd></div><div class="facts__row"><dt class="facts__name">≤ 1199 px</dt><dd class="facts__text">Petit ordinateur : moins d’espace, 2 colonnes</dd></div><div class="facts__row"><dt class="facts__name">≤ 1023 px</dt><dd class="facts__text">Tablette : les textes passent l’un sous l’autre</dd></div><div class="facts__row"><dt class="facts__name">≤ 767 px</dt><dd class="facts__text">Mobile : une colonne, marge de 20 px</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+        <section class="system-section section section--grey" id="components">
+          <div class="container container--content">
+            <header class="system-section__head">
+              <h2 class="system-section__title">Composants</h2>
+              <p class="system-section__intro">Les pièces du site. Survolez-les, cliquez, ou parcourez-les au clavier.</p>
+            </header>
+            <div class="demos">
+              <div class="demo">
+                <div class="demo__stage"><div class="demo__row">
+                    <a class="button" href="projets.html">Voir mes projets</a>
+                    <a class="button button--outline" href="projets.html">Voir tous les projets</a>
+                    <a class="button button--small" href="canalis.html">Voir le projet</a>
+                  </div></div>
+                <div class="legend">
+                  <p><b class="legend__name">Bouton</b> Le noir pour l’action principale, le contour pour la suivante.</p>
+                </div>
+              </div>
+              <div class="demo">
+                <div class="demo__stage"><div class="demo__row">
+                    <span class="demo__state"><span class="button">Contact</span><span class="demo__label">Normal</span></span><span class="demo__state"><span class="button demo__button--hover">Contact</span><span class="demo__label">Survol</span></span><span class="demo__state"><span class="button demo__button--focus">Contact</span><span class="demo__label">Clavier</span></span>
+                  </div></div>
+                <div class="legend">
+                  <p><b class="legend__name">États</b> Un bouton réagit à la souris et reste visible au clavier.</p>
+                </div>
+              </div>
+              <div class="demo">
+                <div class="demo__stage"><div class="demo__row"><a class="link" href="projets.html">Tous les projets <span aria-hidden="true">›</span></a><a class="link" href="https://www.linkedin.com/in/tayane-higuet" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden"> (nouvel onglet)</span></a></div></div>
+                <div class="legend">
+                  <p><b class="legend__name">Lien</b> Rose foncé, avec une flèche. ↗ annonce un nouvel onglet.</p>
+                </div>
+              </div>
+              <div class="demo">
+                <div class="demo__stage"><div class="demo__stack">
+                    <ul role="list" class="tags"><li class="tags__item">Logo</li><li class="tags__item">Motif</li><li class="tags__item">Site web</li></ul>
+                    <div class="demo__row">
+                      <span class="filters__link filters__link--current">Choisi</span><span class="filters__link">Normal</span>
+                    </div>
+                  </div></div>
+                <div class="legend">
+                  <p><b class="legend__name">Étiquettes et filtres</b> Une étiquette informe. Un filtre se clique.</p>
+                </div>
+              </div>
+              <div class="demo">
+                <div class="demo__stage"><div class="section-head">
+                    <p class="eyebrow">Méthode</p>
+                    <p class="section-head__title">Du croquis<br><span class="section-head__title-soft">à l’écran.</span></p>
+                  </div></div>
+                <div class="legend">
+                  <p><b class="legend__name">Titre de section</b> Une ligne rose, puis deux lignes : l’idée en noir, la suite en gris.</p>
+                </div>
+              </div>
+              <div class="demo">
+                <div class="demo__stage"><p class="handwritten demo__note">tout commence ici</p></div>
+                <div class="legend">
+                  <p><b class="legend__name">Note au crayon</b> Une remarque courte, jamais une information indispensable.</p>
+                </div>
+              </div>
+              <div class="demo">
+                <div class="demo__stage"><div class="demo__folder">
+                    <a class="folder reveal" href="projets.html#sites-web">
+                      <span class="folder__inner">
+                        <span class="folder__back"><img src="../assets/svg/folder-web.svg" width="432" height="360" alt="" loading="lazy" class="folder__back-image"></span>
+                        <span aria-hidden="true">
+                          <span class="folder__sheet folder__sheet--sketch">
+                            <b class="folder__sheet-name">Croquis.jpg</b>
+                            <i class="folder__sheet-type">JPG</i>
+                            <img src="../assets/svg/sheet-croquis.svg" width="208" height="90" alt="" loading="lazy" class="folder__sheet-image">
+                          </span>
+                          <span class="folder__sheet folder__sheet--wireframe">
+                            <b class="folder__sheet-name">Wireframe.fig</b>
+                            <i class="folder__sheet-type">FIG</i>
+                            <img src="../assets/svg/sheet-wire.svg" width="208" height="90" alt="" loading="lazy" class="folder__sheet-image">
+                          </span>
+                          <span class="folder__sheet folder__sheet--final">
+                            <b class="folder__sheet-name">Écran final.png</b>
+                            <i class="folder__sheet-type">PNG</i>
+                            <img src="../assets/svg/sheet-final.svg" width="208" height="90" alt="" loading="lazy" class="folder__sheet-image">
+                          </span></span>
+                        <span class="folder__shadow"></span>
+                        <span class="folder__front"></span>
+                        <svg class="folder__edge" viewBox="0 0 432 360" aria-hidden="true"><use href="#folder-shape"/></svg>
+                        <span class="folder__name">Sites web</span>
+                        <span class="folder__description">Canalís · MWIN · Quai-Bailen’s</span>
+                        <span class="folder__plus"><img src="../assets/svg/plus.svg" width="16" height="16" alt="" loading="lazy" class="folder__plus-icon"></span>
+                      </span>
+                    </a></div></div>
+                <div class="legend">
+                  <p><b class="legend__name">Dossier</b> Il s’ouvre au survol et montre le chemin du croquis à l’écran.</p>
+                </div>
+              </div>
+              <div class="demo">
+                <div class="demo__stage"><a class="card-link demo__card" href="canalis.html" aria-label="Voir le projet : Canalís">
+                    <div class="card" style="aspect-ratio:620/460;background:#f2d98b;"><img src="../assets/img/card-canalis-880.webp" srcset="../assets/img/card-canalis-880.webp 880w, ../assets/img/card-canalis-1760.webp 1760w" sizes="(max-width:767px) 92vw, 570px" width="880" height="598" alt="Site web de Canalís affiché sur un ordinateur" loading="lazy" decoding="async" class="card__image card__image--placed" style="left:4.032%;top:7.863%;width:91.935%;height:84.274%"></div>
+                  </a></div>
+                <div class="legend">
+                  <p><b class="legend__name">Carte</b> L’image grandit un peu au survol. La couleur vient du projet.</p>
+                </div>
+              </div>
+              <div class="demo demo--wide">
+                <div class="demo__stage">
+                  <div class="demo__compare compare compare--framed" style="aspect-ratio:867/544">
+                    <img src="../assets/img/hero-site-867.webp" srcset="../assets/img/hero-site-867.webp 867w, ../assets/img/hero-site-1734.webp 1734w" sizes="(max-width:767px) 92vw, 867px" width="867" height="543" alt="Site web de Quai-Bailen’s : une voie ferrée relie Le Gîte, Team Building, Padel et Love Rooms" loading="lazy" decoding="async" class="compare__image">
+                    <div class="compare__sketch"><img src="../assets/img/hero-sketch-867.webp" srcset="../assets/img/hero-sketch-867.webp 867w, ../assets/img/hero-sketch-1734.webp 1734w" sizes="(max-width:767px) 92vw, 867px" width="867" height="544" alt="Croquis au crayon de la page d’accueil de Quai-Bailen’s" loading="lazy" decoding="async" class="compare__image"></div>
+                    <span class="compare__line"><span class="compare__handle" aria-hidden="true">‹ ›</span></span>
+                    <input class="compare__range" type="range" min="0" max="100" step="2" value="50" aria-label="Comparer le croquis et l’écran : flèches gauche et droite" aria-valuetext="50 % croquis" data-unit="croquis">
+                  </div></div>
+                <div class="legend">
+                  <p><b class="legend__name">Curseur croquis / écran</b> Il se déplace à la souris, au doigt ou avec les flèches du clavier.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="system-section section" id="motion">
+          <div class="container container--content">
+            <header class="system-section__head">
+              <h2 class="system-section__title">Mouvement</h2>
+              <p class="system-section__intro">Discret et rapide. Tout ce qui bouge suit la même courbe.</p>
+            </header>
+            <div class="grid grid--two">
+              <div class="motion">
+                <div class="motion__stage">
+                  <div class="motion__block reveal" id="motion-block">
+                    <b class="motion__name">Apparition</b>
+                    <p>Le bloc monte de 24 px et devient visible.</p>
+                  </div>
+                </div>
+                <button class="button button--outline button--small motion__replay" type="button" data-replay="motion-block">Rejouer</button>
+              </div>
+              <div class="motion">
+                <div class="motion__stage">
+                  <svg class="motion__curve" viewBox="-4 -4 108 108" role="img" aria-label="Courbe : départ rapide, arrivée douce">
+                    <path class="motion__axis" d="M0 0V100H100"/>
+                    <path class="motion__line" d="M0 100C22 0 36 0 100 0"/>
+                  </svg>
+                </div>
+                <p class="motion__caption">Courbe : départ rapide, arrivée douce</p>
+              </div>
+            </div>
+            <dl class="facts facts--spaced">
+              <div class="facts__row"><dt class="facts__name">0,2 s</dt><dd class="facts__text">Changement de couleur</dd></div><div class="facts__row"><dt class="facts__name">0,4 s</dt><dd class="facts__text">Image d’une carte</dd></div><div class="facts__row"><dt class="facts__name">0,5 s</dt><dd class="facts__text">Feuilles d’un dossier</dd></div><div class="facts__row"><dt class="facts__name">0,6 s</dt><dd class="facts__text">Apparition d’un bloc</dd></div><div class="facts__row"><dt class="facts__name">0,8 s</dt><dd class="facts__text">Arrivée de l’ordinateur</dd></div>
+            </dl>
+            <p class="caption">Si votre appareil demande moins d’animations, le site n’en montre aucune.</p>
+          </div>
+        </section>
+        <section class="system-section section" id="access">
+          <div class="container container--content">
+            <header class="system-section__head">
+              <h2 class="system-section__title">Accessibilité</h2>
+              <p class="system-section__intro">Un beau site doit d’abord fonctionner pour tout le monde.</p>
+            </header>
+            <dl class="facts">
+              <div class="facts__row"><dt class="facts__name">Contraste</dt><dd class="facts__text">Les petits textes atteignent au moins 4,5 : 1, sur blanc comme sur gris.</dd></div><div class="facts__row"><dt class="facts__name">Clavier</dt><dd class="facts__text">Le menu, les cartes et le curseur s’utilisent sans souris. Un contour rose montre où vous êtes.</dd></div><div class="facts__row"><dt class="facts__name">Toucher</dt><dd class="facts__text">Les liens ont une zone tactile plus grande que leur texte.</dd></div><div class="facts__row"><dt class="facts__name">Lecteurs d’écran</dt><dd class="facts__text">Les images de projets sont décrites. Le décor est ignoré.</dd></div><div class="facts__row"><dt class="facts__name">Langues</dt><dd class="facts__text">Le site existe en français, en anglais et en espagnol.</dd></div>
+            </dl>
+          </div>
+        </section>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__top">
+          <div>
+            <b class="site-footer__name">Tayane Higuet</b>
+            <p class="site-footer__job">UX/UI Designer · Belgique · FR EN ES</p>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>© 2026 Tayane Higuet · Dessiné au crayon, construit à l’écran.</p>
+          <p class="site-footer__links">
+            <a class="site-footer__link" href="mailto:tayane.higuet@gmail.com">tayane.higuet@gmail.com</a>
+            <a class="site-footer__link" href="https://www.linkedin.com/in/tayane-higuet" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (nouvel onglet)</span></a>
+            <a class="site-footer__link" href="design-system.html" aria-current="page">Design system</a>
+            <a class="site-footer__link" href="confidentialite.html">Confidentialité</a>
+            <span class="languages languages--footer" role="group" aria-label="Langue">
+              <a class="languages__link languages__link--current" href="design-system.html" hreflang="fr" lang="fr" aria-current="true">FR</a><i class="languages__separator" aria-hidden="true">·</i><a class="languages__link" href="../en/design-system.html" hreflang="en" lang="en">EN</a><i class="languages__separator" aria-hidden="true">·</i><a class="languages__link" href="../es/sistema-de-diseno.html" hreflang="es" lang="es">ES</a>
+            </span>
+          </p>
+        </div>
+      </div>
+    </footer>
+    <dialog class="lightbox" aria-label="Voir la page entière">
+      <button type="button" class="lightbox__close button button--small">Fermer</button>
+      <div class="lightbox__content"></div>
+    </dialog>
+  </body>
+</html>

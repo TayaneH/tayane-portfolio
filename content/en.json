@@ -1,6 +1,6 @@
 {
-"slugs":{"home":"index","projets":"projects","canalis":"canalis","alba":"alba","quai":"quai-bailens","logos":"logos","graphisme":"graphic-design","contact":"contact","privacy":"privacy"},
-"ui":{"home":"Home","projects":"Projects","contact":"Contact","menu":"Menu","close":"Close","skip":"Skip to content","mainNav":"Main navigation","language":"Language","allProjects":"All projects","seeProject":"View project","seeSite":"Visit the site","seeFull":"View the full page","soon":"Coming soon","client":"Client","role":"Role","job":"UX/UI Designer · Belgium · FR EN ES","copy":"Drawn in pencil, built on screen.","compare":"Drag to compare","sketch": "sketch", "compareAria":"Compare the sketch and the screen: left and right arrow keys","newTab":"(new tab)","readCall":"Read the conversation","privacy":"Privacy"},
+"slugs":{"home":"index","projets":"projects","canalis":"canalis","alba":"alba","quai":"quai-bailens","logos":"logos","graphisme":"graphic-design","contact":"contact","privacy":"privacy","system":"design-system"},
+"ui":{"home":"Home","projects":"Projects","contact":"Contact","menu":"Menu","close":"Close","skip":"Skip to content","mainNav":"Main navigation","language":"Language","allProjects":"All projects","seeProject":"View project","seeSite":"Visit the site","seeFull":"View the full page","soon":"Coming soon","client":"Client","role":"Role","job":"UX/UI Designer · Belgium · FR EN ES","copy":"Drawn in pencil, built on screen.","compare":"Drag to compare","sketch": "sketch", "compareAria":"Compare the sketch and the screen: left and right arrow keys","newTab":"(new tab)","readCall":"Read the conversation","privacy":"Privacy","system":"Design system"},
 "meta":{
  "home":["Tayane Higuet · UX/UI Designer in Belgium","I design websites, apps and brand identities. It always starts with a pencil."],
  "projets":["Projects · Tayane Higuet","Websites, apps, logos and real-world objects. Everything starts in pencil."],
@@ -10,7 +10,8 @@
  "logos":["Logos · Tayane Higuet","Six brands, six worlds. Each time, one simple image that people remember."],
  "graphisme":["Graphic design · Tayane Higuet","From the screen to the street: my work for La Factoría Bike-In and its projects."],
  "contact":["Contact · Tayane Higuet","The easiest way: a message. I speak French, English and Spanish."],
- "privacy":["Privacy policy · Tayane Higuet", "What data this site uses, why, and what your rights are."]},
+ "privacy":["Privacy policy · Tayane Higuet", "What data this site uses, why, and what your rights are."],
+ "system":["Design system · Tayane Higuet", "The colours, typography, grid and components that build this site."]},
 "folders":{"graphisme":["Graphic design","Bike-In · ENKbike · Adapta Biki"],"logo":["Logo","Canalís · KLTP · Quai-Bailen's · +3"],"web":["Websites","Canalís · MWIN · Quai-Bailen's"],"apps":["Apps","AWE · Alba"],"more":"want to see more?","sheets":["Sketch.jpg","Wireframe.fig","Final screen.png"]},
 "home":{
  "h1":["Simple to use.","Beautiful to look at."],"intro":"I design websites, apps and brand identities.\nIt always starts with a pencil.","cta":"See my projects","cta2":"Get in touch","note":"drag: from pencil to screen",
@@ -43,5 +44,33 @@
   ["For how long?", ["If we do not start a project, I delete our messages no later than 12 months after the last one. If we work together, I keep the necessary documents for as long as the law requires."]],
   ["Who has access to it?", ["I do not sell your data or use it for advertising. It only goes through the services I need: GitHub for hosting and Google (Gmail) for email.", "These companies may process data in the United States. These transfers are covered by the EU–US Data Privacy Framework or by the European Commission's standard contractual clauses."]],
   ["Cookies and external links", ["This site sets no cookies. It contains links to other sites, such as LinkedIn, which have their own privacy rules."]],
-  ["Your rights", ["You can ask to see, correct, delete or receive your data, and to restrict or object to its use. Write to me at {email}: I reply within one month.", "You can also lodge a complaint with the Belgian Data Protection Authority: {apd}, or with the authority in your country."]]]}
+  ["Your rights", ["You can ask to see, correct, delete or receive your data, and to restrict or object to its use. Write to me at {email}: I reply within one month.", "You can also lodge a complaint with the Belgian Data Protection Authority: {apd}, or with the authority in your country."]]]},
+"system":{
+ "h1":"Design system",
+ "intro":"The colours, text styles and parts that build this site. Everything here is real: these are the same styles used on every other page.",
+ "nav":"Sections on this page",
+ "sections":{"principles": ["Principles", "Three ideas that make decisions quick and consistent."], "colors": ["Colours", "Black, greys, and a single pink to catch the eye. Each project then brings its own colour."], "type": ["Typography", "One font for titles, one for reading, one for pencil notes. Eight sizes, plus the pencil."], "layout": ["Layout", "A 12-column grid and a few spaces that come back everywhere."], "components": ["Components", "The parts of the site. Hover, click, or move through them with your keyboard."], "motion": ["Motion", "Subtle and quick. Everything that moves follows the same curve."], "access": ["Accessibility", "A beautiful site has to work for everyone first."]},
+ "principles":[["Pencil first", "The idea is drawn before it reaches the screen. Handwritten notes keep that trace."], ["One thing at a time", "One message per section, one main action, plenty of space around it."], ["The project comes first", "Black, white and grey stay calm. Colour comes from the projects."]],
+ "groups":{"text": "Text", "accent": "Accents", "surface": "Backgrounds and lines", "project": "Projects"},
+ "colors":{"ink": ["Ink", "Titles, text, buttons"], "ink-soft": ["Soft ink", "Long text, footer links"], "muted": ["Text grey", "Introductions, captions"], "grey": ["Light grey", "Large titles only"], "pink": ["Pink", "Decoration, keyboard focus, hover"], "pink-dark": ["Dark pink", "Links and small titles"], "pencil": ["Pencil", "Handwritten notes"], "white": ["White", "Main background"], "surface": ["Background grey", "Alternating sections"], "line": ["Line", "Dividers, frames"], "line-dark": ["Dark line", "Lines on grey"]},
+ "contrast":"{n}:1 on white",
+ "sample":"Simple to use.",
+ "fonts":{"title": "Titles", "text": "Text, buttons, menus", "hand": "Pencil notes"},
+ "sizes":{"page": "Page title", "hero": "Home title", "title": "Section title", "subtitle": "Subtitle", "lead": "Introduction", "body": "Body text", "small": "Small text", "tiny": "Label", "hand": "Pencil note"},
+ "grid":["Grid", "12 columns, 40 px margin, 16 px gutter. Content sits in the 10 centre columns."],
+ "spaces":["Spacing", "The most used, from smallest to largest."],
+ "radius":["Corners", "28 px for cards, fully round for buttons."],
+ "breakpoints":["Screens", "Four widths where the layout adapts."],
+ "screens":["Small computer: the home page note moves above the screen", "Small computer: less space, 2 columns", "Tablet: text blocks stack", "Mobile: one column, 20 px margin"],
+ "states":["Normal", "Hover", "Keyboard"],
+ "filterStates":["Selected", "Normal"],
+ "components":{"button": ["Button", "Black for the main action, outline for the next one."], "states": ["States", "A button responds to the mouse and stays visible with the keyboard."], "link": ["Link", "Dark pink, with an arrow. ↗ means it opens a new tab."], "tags": ["Tags and filters", "A tag informs. A filter can be clicked."], "head": ["Section title", "One pink line, then two lines: the idea in black, the rest in grey."], "note": ["Pencil note", "A short remark, never essential information."], "folder": ["Folder", "It opens on hover and shows the path from sketch to screen."], "card": ["Card", "The image grows slightly on hover. The colour comes from the project."], "compare": ["Sketch / screen slider", "It moves with the mouse, a finger or the arrow keys."]},
+ "noteSample":"it all starts here",
+ "headSample":["Method", ["From sketch", "to screen."]],
+ "replay":"Replay",
+ "motionDemo":["Reveal", "The block rises 24 px and fades in."],
+ "curve":"Curve: quick start, gentle stop",
+ "durations":[["0.2 s", "Colour change"], ["0.4 s", "Card image"], ["0.5 s", "Folder sheets"], ["0.6 s", "Block reveal"], ["0.8 s", "Computer entrance"]],
+ "reduced":"If your device asks for less motion, the site shows none.",
+ "access":[["Contrast", "Small text reaches at least 4.5:1, on white and on grey."], ["Keyboard", "The menu, cards and slider work without a mouse. A pink outline shows where you are."], ["Touch", "Links have a touch area larger than their text."], ["Screen readers", "Project images are described. Decoration is ignored."], ["Languages", "The site exists in French, English and Spanish."]]}
 }

@@ -169,8 +169,19 @@
   addEventListener('pageshow', () => folders.forEach(folder => folder.classList.remove('folder--open')));
 
 
+  // Design system : rejouer l'apparition
+  $$('[data-replay]').forEach(button => button.addEventListener('click', () => {
+    const element = document.getElementById(button.dataset.replay);
+    element.style.transition = 'none';
+    element.classList.remove('reveal--visible');
+    element.offsetWidth;   // applique l'état de départ avant de relancer
+    element.style.transition = '';
+    element.classList.add('reveal--visible');
+  }));
+
+
   // Filtres : la catégorie choisie est marquée
-  const filters = $$('.filters__link');
+  const filters = $$('a.filters__link');
   const markFilter = hash => filters.forEach(link => {
     const current = link.hash === hash;
     link.classList.toggle('filters__link--current', current);

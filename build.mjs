@@ -13,6 +13,19 @@ const ASSETS = '../assets/';
 // Numéro de version : change avec le CSS ou le JS, pour que le navigateur ne garde pas une ancienne copie.
 const VER = createHash('sha1').update(fs.readFileSync(new URL('src/style.css', import.meta.url))).update(fs.readFileSync(new URL('src/app.js', import.meta.url))).digest('hex').slice(0, 8);
 
+// Couleurs, tailles et courbe lues dans style.css : la page Design system montre toujours les vraies valeurs.
+const CSS = fs.readFileSync(new URL('src/style.css', import.meta.url), 'utf8');
+const TOKENS = Object.fromEntries([...CSS.match(/:root \{([\s\S]*?)\n\}/)[1].matchAll(/--([\w-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]));
+
+// Contraste WCAG entre une couleur #rrggbb et le blanc.
+const contrastOnWhite = hex => {
+  const [red, green, blue] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+  return 1.05 / (.2126 * red + .7152 * green + .0722 * blue + .05);
+};
+
+// Couleur de fond de chaque projet
+const PROJECT_COLORS = { canalis: '#f2d98b', alba: '#c9e9ec', quai: '#e9c7a4' };
+
 // Classe BEM + variantes : bem('card', { bordered: true, tall: false }) → "card card--bordered"
 const bem = (block, modifiers = {}) => [block, ...Object.keys(modifiers).filter(m => modifiers[m]).map(m => `${block}--${m}`)].join(' ');
 
@@ -130,7 +143,7 @@ function page(lang, id) {
   /* En-tête et pied de page */
 
   const siteHeader = () => {
-    const section = ['home', 'contact', 'privacy'].includes(id) ? id : 'projets';
+    const section = ['home', 'contact', 'privacy', 'system'].includes(id) ? id : 'projets';
     const item = (target, text) => {
       const current = section === target;
       return `<a class="${bem('site-header__link', { current })}" href="${href(target)}"${id === target ? ' aria-current="page"' : ''}>${text}</a>`;
@@ -165,6 +178,7 @@ function page(lang, id) {
             <a class="site-footer__link" href="mailto:${cfg.email}">${cfg.email}</a>
             ${external(cfg.linkedin, 'LinkedIn')}
             ${cfg.behance ? external(cfg.behance, 'Behance') : ''}
+            <a class="site-footer__link" href="${href('system')}"${id === 'system' ? ' aria-current="page"' : ''}>${ui.system}</a>
             <a class="site-footer__link" href="${href('privacy')}"${id === 'privacy' ? ' aria-current="page"' : ''}>${ui.privacy}</a>
             ${languages('footer')}
           </p>
@@ -299,9 +313,9 @@ function page(lang, id) {
       const home = t.home;
 
       const FEATURES = {
-        canalis: { name: 'Canalís', color: '#f2d98b' },
-        alba: { name: 'Alba', color: '#c9e9ec' },
-        quai: { name: "Quai-Bailen's", color: '#e9c7a4' },
+        canalis: { name: 'Canalís', color: PROJECT_COLORS.canalis },
+        alba: { name: 'Alba', color: PROJECT_COLORS.alba },
+        quai: { name: "Quai-Bailen's", color: PROJECT_COLORS.quai },
       };
       const feature = (key, { flip, halo = '' } = {}) => {
         const [label, title, description, tags] = home.sel[key], { name, color } = FEATURES[key], size = [620, 460];
@@ -747,6 +761,182 @@ function page(lang, id) {
         </div>
       </article>`;
     },
+
+    system() {
+      const texts = t.system;
+      const decimal = n => (Math.floor(n * 10) / 10).toLocaleString(lang, { minimumFractionDigits: 1 });
+
+      const section = (key, inner, { grey } = {}) => `
+      <section class="system-section section${grey ? ' section--grey' : ''}" id="${key}">
+        <div class="container container--content">
+          <header class="system-section__head">
+            <h2 class="system-section__title">${esc(texts.sections[key][0])}</h2>
+            <p class="system-section__intro">${esc(texts.sections[key][1])}</p>
+          </header>
+          ${inner}
+        </div>
+      </section>`;
+
+      const nav = `
+      <nav class="system-nav" aria-label="${esc(texts.nav)}">
+        ${Object.entries(texts.sections).map(([key, [title]]) => `<a class="system-nav__link" href="#${key}">${esc(title)}</a>`).join('')}
+      </nav>`;
+
+      const principles = `
+      <ul role="list" class="grid grid--three">
+        ${texts.principles.map(([title, text]) => `
+        <li class="principle">
+          <h3 class="principle__title">${esc(title)}</h3>
+          <p class="principle__text">${esc(text)}</p>
+        </li>`).join('')}
+      </ul>`;
+
+      // Couleurs
+      const swatch = (hex, name, use, contrast) => `
+        <li class="swatch">
+          <span class="swatch__color" style="background:${hex}"></span>
+          <b class="swatch__name">${esc(name)}</b>
+          <code class="swatch__value">${hex}</code>
+          ${use ? `<span class="swatch__use">${esc(use)}</span>` : ''}
+          ${contrast ? `<span class="swatch__use">${esc(texts.contrast.replace('{n}', decimal(contrastOnWhite(hex))))}</span>` : ''}
+        </li>`;
+      const palette = (group, swatches) => `
+        <div class="palette">
+          <h3 class="palette__title">${esc(texts.groups[group])}</h3>
+          <ul role="list" class="palette__list">${swatches.join('')}</ul>
+        </div>`;
+      const tokens = (names, contrast) => names.map(name => swatch(TOKENS[name] || '#ffffff', ...texts.colors[name], contrast));
+      const colors =
+        palette('text', tokens(['ink', 'ink-soft', 'muted', 'grey'], true)) +
+        palette('accent', tokens(['pink', 'pink-dark', 'pencil'], true)) +
+        palette('surface', tokens(['white', 'surface', 'line', 'line-dark'])) +
+        palette('project', [['canalis', 'Canalís'], ['alba', 'Alba'], ['quai', "Quai-Bailen's"]].map(([key, name]) => swatch(PROJECT_COLORS[key], name)));
+
+      // Typographie
+      const FONTS = { title: 'DM Serif Display', text: 'Inter', hand: 'Caveat' };
+      const sizeLabel = value => {
+        const limits = value.match(/[\d.]+px/g).map(parseFloat);
+        return [...new Set(limits)].join('–') + ' px';
+      };
+      const typography = `
+      <ul role="list" class="grid grid--three">
+        ${Object.entries(FONTS).map(([key, name]) => `
+        <li class="specimen">
+          <p class="specimen__sample specimen__sample--${key}">${esc(texts.sample)}</p>
+          <p><b class="specimen__name">${name}</b> ${esc(texts.fonts[key])}</p>
+        </li>`).join('')}
+      </ul>
+      <dl class="type-scale">
+        ${Object.entries(texts.sizes).map(([key, name]) => `
+        <div class="type-scale__row">
+          <dt class="type-scale__sample type-scale__sample--${key}">${esc(name)}</dt>
+          <dd class="type-scale__value">${sizeLabel(TOKENS['text-' + key])}</dd>
+        </div>`).join('')}
+      </dl>`;
+
+      // Mise en page
+      const topic = ([title, text], inner) => `
+        <div class="topic">
+          <h3 class="topic__title">${esc(title)}</h3>
+          <p class="topic__text">${esc(text)}</p>
+          ${inner}
+        </div>`;
+      const layout = `
+        ${topic(texts.grid, `<div class="columns" aria-hidden="true">${'<span class="columns__item"></span>'.repeat(12)}</div>`)}
+        <div class="grid grid--two system-section__pair">
+          ${topic(texts.spaces, `<ul role="list" class="spaces">${[8, 16, 24, 32, 40, 48, 64, 80, 104].map(size => `<li class="spaces__item"><span class="spaces__value">${size}</span><span class="spaces__bar" style="width:${size}px"></span></li>`).join('')}</ul>`)}
+          ${topic(texts.radius, `<div class="corners" aria-hidden="true"><span class="corners__item"></span><span class="corners__item corners__item--round"></span></div>`)}
+        </div>
+        ${topic(texts.breakpoints, `
+        <dl class="facts">
+          ${[1319, 1199, 1023, 767].map((width, i) => `<div class="facts__row"><dt class="facts__name">≤ ${width} px</dt><dd class="facts__text">${esc(texts.screens[i])}</dd></div>`).join('')}
+        </dl>`)}`;
+
+      // Composants
+      const demo = (key, inner, { wide } = {}) => `
+        <div class="${bem('demo', { wide })}">
+          <div class="demo__stage">${inner}</div>
+          ${legend(...texts.components[key])}
+        </div>`;
+      const state = (label, inner) => `<span class="demo__state">${inner}<span class="demo__label">${esc(label)}</span></span>`;
+      const cardSize = [620, 460];
+      const components = `
+      <div class="demos">
+        ${demo('button', `<div class="demo__row">
+          <a class="button" href="${href('projets')}">${esc(t.home.cta)}</a>
+          <a class="button button--outline" href="${href('projets')}">${esc(t.home.seeAll)}</a>
+          <a class="button button--small" href="${href('canalis')}">${esc(ui.seeProject)}</a>
+        </div>`)}
+        ${demo('states', `<div class="demo__row">
+          ${texts.states.map((label, i) => state(label, `<span class="button${['', ' demo__button--hover', ' demo__button--focus'][i]}">${esc(ui.contact)}</span>`)).join('')}
+        </div>`)}
+        ${demo('link', `<div class="demo__row">${link(ui.allProjects, href('projets'))}${externalLink('LinkedIn', cfg.linkedin, 'link')}</div>`)}
+        ${demo('tags', `<div class="demo__stack">
+          <ul role="list" class="tags">${t.home.sel.canalis[3].map(tag => `<li class="tags__item">${esc(tag)}</li>`).join('')}</ul>
+          <div class="demo__row">
+            ${texts.filterStates.map((label, i) => `<span class="${bem('filters__link', { current: i === 0 })}">${esc(label)}</span>`).join('')}
+          </div>
+        </div>`)}
+        ${demo('head', `<div class="section-head">
+          <p class="eyebrow">${esc(texts.headSample[0])}</p>
+          <p class="section-head__title">${esc(texts.headSample[1][0])}<br><span class="section-head__title-soft">${esc(texts.headSample[1][1])}</span></p>
+        </div>`)}
+        ${demo('note', `<p class="handwritten demo__note">${esc(texts.noteSample)}</p>`)}
+        ${demo('folder', `<div class="demo__folder">${folder('web')}</div>`)}
+        ${demo('card', `<a class="card-link demo__card" href="${href('canalis')}" aria-label="${esc(ui.seeProject + ' : Canalís')}">
+          ${card(cardSize, PROJECT_COLORS.canalis, placedImage('card-canalis', alt.canalisCard, [25, 36.17, 570, 387.66], cardSize))}
+        </a>`)}
+        ${demo('compare', compare(['hero-site', alt.quaiSite], ['hero-sketch', alt.quaiSketch], [867, 544], { className: 'demo__compare', modifiers: { framed: true } }), { wide: true })}
+      </div>`;
+
+      // Mouvement
+      const [, x1, y1, x2, y2] = TOKENS.ease.match(/\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)/).map(Number);
+      const motion = `
+      <div class="grid grid--two">
+        <div class="motion">
+          <div class="motion__stage">
+            <div class="motion__block reveal" id="motion-block">
+              <b class="motion__name">${esc(texts.motionDemo[0])}</b>
+              <p>${esc(texts.motionDemo[1])}</p>
+            </div>
+          </div>
+          <button class="button button--outline button--small motion__replay" type="button" data-replay="motion-block">${esc(texts.replay)}</button>
+        </div>
+        <div class="motion">
+          <div class="motion__stage">
+            <svg class="motion__curve" viewBox="-4 -4 108 108" role="img" aria-label="${esc(texts.curve)}">
+              <path class="motion__axis" d="M0 0V100H100"/>
+              <path class="motion__line" d="M0 100C${x1 * 100} ${100 - y1 * 100} ${x2 * 100} ${100 - y2 * 100} 100 0"/>
+            </svg>
+          </div>
+          <p class="motion__caption">${esc(texts.curve)}</p>
+        </div>
+      </div>
+      <dl class="facts facts--spaced">
+        ${texts.durations.map(([time, use]) => `<div class="facts__row"><dt class="facts__name">${time}</dt><dd class="facts__text">${esc(use)}</dd></div>`).join('')}
+      </dl>
+      <p class="caption">${esc(texts.reduced)}</p>`;
+
+      const access = `
+      <dl class="facts">
+        ${texts.access.map(([name, text]) => `<div class="facts__row"><dt class="facts__name">${esc(name)}</dt><dd class="facts__text">${esc(text)}</dd></div>`).join('')}
+      </dl>`;
+
+      return `
+      <article>
+        <div class="page-head container">
+          ${pageHeadRow(texts.h1, texts.intro)}
+          ${nav}
+        </div>
+        ${section('principles', principles)}
+        ${section('colors', colors)}
+        ${section('type', typography)}
+        ${section('layout', layout)}
+        ${section('components', components, { grey: true })}
+        ${section('motion', motion)}
+        ${section('access', access)}
+      </article>`;
+    },
   };
 
 
@@ -754,7 +944,7 @@ function page(lang, id) {
 
   const [title, description] = t.meta[id];
   const pageUrl = l => base ? `${base}/${l}/${T[l].slugs[id]}.html` : `../${l}/${T[l].slugs[id]}.html`;
-  const shareImage = `${base ? base + '/' : '../'}assets/og/${lang}-${id === 'privacy' ? 'home' : id}.jpg`;
+  const shareImage = `${base ? base + '/' : '../'}assets/og/${lang}-${['privacy', 'system'].includes(id) ? 'home' : id}.jpg`;
   const locale = { fr: 'fr_BE', en: 'en_GB', es: 'es_ES' }[lang];
   const mainClass = 'page__main' + (['canalis', 'alba', 'quai'].includes(id) ? ` halo halo--page halo--${id}` : '');
 
@@ -815,4 +1005,4 @@ fs.copyFileSync(new URL('src/style.css', import.meta.url), new URL('assets/style
 fs.copyFileSync(new URL('src/app.js', import.meta.url), new URL('assets/app.js', OUT));
 fs.writeFileSync(new URL('assets/svg/favicon.svg', OUT), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1d1d1f"/><path d="M8 9h16M16 9v15" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="23.5" cy="23" r="2.2" fill="#e8369c"/></svg>`);
 fs.writeFileSync(new URL('index.html', OUT), `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Tayane Higuet · UX/UI Designer</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>var l=(navigator.language||'fr').slice(0,2);location.replace((/^(en|es)$/.test(l)?l:'fr')+'/index.html')</script><noscript><meta http-equiv="refresh" content="0;url=fr/index.html"></noscript><p><a href="fr/index.html">Français</a> · <a href="en/index.html" lang="en">English</a> · <a href="es/index.html" lang="es">Español</a></p></html>`);
-console.log('OK : 27 pages');
+console.log(`OK : ${LANGS.reduce((total, lang) => total + Object.keys(T[lang].slugs).length, 0)} pages`);

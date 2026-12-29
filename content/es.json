@@ -1,6 +1,6 @@
 {
-"slugs":{"home":"index","projets":"proyectos","canalis":"canalis","alba":"alba","quai":"quai-bailens","logos":"logos","graphisme":"diseno-grafico","contact":"contacto","privacy":"privacidad"},
-"ui":{"home":"Inicio","projects":"Proyectos","contact":"Contacto","menu":"Menú","close":"Cerrar","skip":"Ir al contenido","mainNav":"Navegación principal","language":"Idioma","allProjects":"Todos los proyectos","seeProject":"Ver el proyecto","seeSite":"Ver el sitio","seeFull":"Ver la página entera","soon":"Próximamente","client":"Cliente","role":"Rol","job":"UX/UI Designer · Bélgica · FR EN ES","copy":"Dibujado a lápiz, construido en pantalla.","compare":"Desliza para comparar","sketch": "boceto", "compareAria":"Comparar el boceto y la pantalla: flechas izquierda y derecha","newTab":"(nueva pestaña)","readCall":"Leer la conversación","privacy":"Privacidad"},
+"slugs":{"home":"index","projets":"proyectos","canalis":"canalis","alba":"alba","quai":"quai-bailens","logos":"logos","graphisme":"diseno-grafico","contact":"contacto","privacy":"privacidad","system":"sistema-de-diseno"},
+"ui":{"home":"Inicio","projects":"Proyectos","contact":"Contacto","menu":"Menú","close":"Cerrar","skip":"Ir al contenido","mainNav":"Navegación principal","language":"Idioma","allProjects":"Todos los proyectos","seeProject":"Ver el proyecto","seeSite":"Ver el sitio","seeFull":"Ver la página entera","soon":"Próximamente","client":"Cliente","role":"Rol","job":"UX/UI Designer · Bélgica · FR EN ES","copy":"Dibujado a lápiz, construido en pantalla.","compare":"Desliza para comparar","sketch": "boceto", "compareAria":"Comparar el boceto y la pantalla: flechas izquierda y derecha","newTab":"(nueva pestaña)","readCall":"Leer la conversación","privacy":"Privacidad","system":"Sistema de diseño"},
 "meta":{
  "home":["Tayane Higuet · UX/UI Designer en Bélgica","Diseño sitios web, aplicaciones e identidades de marca. Siempre empieza con un lápiz."],
  "projets":["Proyectos · Tayane Higuet","Sitios web, apps, logos y objetos reales. Todo empieza a lápiz."],
@@ -10,7 +10,8 @@
  "logos":["Logos · Tayane Higuet","Seis marcas, seis universos. Cada vez, una imagen sencilla que se recuerda."],
  "graphisme":["Diseño gráfico · Tayane Higuet","De la pantalla a la calle: mis creaciones para La Factoría Bike-In y sus proyectos."],
  "contact":["Contacto · Tayane Higuet","Lo más sencillo: un mensaje. Hablo francés, inglés y español."],
- "privacy":["Política de privacidad · Tayane Higuet", "Qué datos usa este sitio, por qué y cuáles son tus derechos."]},
+ "privacy":["Política de privacidad · Tayane Higuet", "Qué datos usa este sitio, por qué y cuáles son tus derechos."],
+ "system":["Sistema de diseño · Tayane Higuet", "Los colores, la tipografía, la cuadrícula y los componentes que construyen este sitio."]},
 "folders":{"graphisme":["Diseño gráfico","Bike-In · ENKbike · Adapta Biki"],"logo":["Logo","Canalís · KLTP · Quai-Bailen's · +3"],"web":["Sitios web","Canalís · MWIN · Quai-Bailen's"],"apps":["Apps","AWE · Alba"],"more":"¿quieres ver más?","sheets":["Boceto.jpg","Wireframe.fig","Pantalla final.png"]},
 "home":{
  "h1":["Fácil de usar.","Bonito de ver."],"intro":"Diseño sitios web, aplicaciones e identidades de marca.\nSiempre empieza con un lápiz.","cta":"Ver mis proyectos","cta2":"Contactar","note":"desliza: del lápiz a la pantalla",
@@ -43,5 +44,33 @@
   ["¿Durante cuánto tiempo?", ["Si no empezamos un proyecto, borro nuestros mensajes como máximo 12 meses después del último. Si trabajamos juntos, conservo los documentos necesarios durante el plazo que exige la ley."]],
   ["¿Quién tiene acceso?", ["No vendo tus datos ni los uso para publicidad. Solo pasan por los servicios que necesito: GitHub para el alojamiento y Google (Gmail) para el correo.", "Estas empresas pueden tratar datos en Estados Unidos. Estas transferencias están amparadas por el Marco de Privacidad de Datos UE-EE. UU. o por las cláusulas contractuales tipo de la Comisión Europea."]],
   ["Cookies y enlaces externos", ["Este sitio no instala ninguna cookie. Contiene enlaces a otros sitios, como LinkedIn, que tienen sus propias normas de privacidad."]],
-  ["Tus derechos", ["Puedes pedir consultar, corregir, borrar o recibir tus datos, limitar su uso u oponerte a él. Escríbeme a {email}: respondo en el plazo de un mes.", "También puedes presentar una reclamación ante la Autoridad de Protección de Datos de Bélgica: {apd}, o ante la autoridad de tu país."]]]}
+  ["Tus derechos", ["Puedes pedir consultar, corregir, borrar o recibir tus datos, limitar su uso u oponerte a él. Escríbeme a {email}: respondo en el plazo de un mes.", "También puedes presentar una reclamación ante la Autoridad de Protección de Datos de Bélgica: {apd}, o ante la autoridad de tu país."]]]},
+"system":{
+ "h1":"Sistema de diseño",
+ "intro":"Los colores, los textos y las piezas que construyen este sitio. Todo lo que ves aquí es real: son los mismos estilos que en las demás páginas.",
+ "nav":"Secciones de la página",
+ "sections":{"principles": ["Principios", "Tres ideas para decidir rápido y siempre en la misma dirección."], "colors": ["Colores", "Negro, grises y un solo rosa para llamar la atención. Después, cada proyecto aporta su propio color."], "type": ["Tipografía", "Una fuente para los títulos, otra para leer y otra para las notas a lápiz. Ocho tamaños, más el del lápiz."], "layout": ["Composición", "Una cuadrícula de 12 columnas y unos pocos espacios que se repiten en todo el sitio."], "components": ["Componentes", "Las piezas del sitio. Pasa el ratón, haz clic o recórrelas con el teclado."], "motion": ["Movimiento", "Discreto y rápido. Todo lo que se mueve sigue la misma curva."], "access": ["Accesibilidad", "Un sitio bonito tiene que funcionar primero para todo el mundo."]},
+ "principles":[["Primero, el lápiz", "La idea se dibuja antes de llegar a la pantalla. Las notas a mano guardan esa huella."], ["Una cosa a la vez", "Un mensaje por sección, una acción principal y mucho espacio alrededor."], ["El proyecto, en el centro", "El negro, el blanco y el gris se quedan en calma. El color viene de los proyectos."]],
+ "groups":{"text": "Textos", "accent": "Acentos", "surface": "Fondos y líneas", "project": "Proyectos"},
+ "colors":{"ink": ["Tinta", "Títulos, textos, botones"], "ink-soft": ["Tinta suave", "Textos largos, enlaces del pie"], "muted": ["Gris de texto", "Introducciones, leyendas"], "grey": ["Gris claro", "Solo títulos grandes"], "pink": ["Rosa", "Decoración, foco del teclado, ratón encima"], "pink-dark": ["Rosa oscuro", "Enlaces y títulos pequeños"], "pencil": ["Lápiz", "Notas a mano"], "white": ["Blanco", "Fondo principal"], "surface": ["Gris de fondo", "Secciones alternas"], "line": ["Línea", "Separaciones, marcos"], "line-dark": ["Línea oscura", "Líneas sobre gris"]},
+ "contrast":"{n}:1 sobre blanco",
+ "sample":"Simple de usar.",
+ "fonts":{"title": "Títulos", "text": "Textos, botones, menús", "hand": "Notas a lápiz"},
+ "sizes":{"page": "Título de página", "hero": "Título de inicio", "title": "Título de sección", "subtitle": "Subtítulo", "lead": "Introducción", "body": "Texto normal", "small": "Texto pequeño", "tiny": "Etiqueta", "hand": "Nota a lápiz"},
+ "grid":["Cuadrícula", "12 columnas, margen de 40 px, separación de 16 px. El contenido ocupa las 10 columnas centrales."],
+ "spaces":["Espacios", "Los más usados, del más pequeño al más grande."],
+ "radius":["Esquinas", "28 px para las tarjetas, totalmente redondas para los botones."],
+ "breakpoints":["Pantallas", "Cuatro anchos en los que la composición se adapta."],
+ "screens":["Ordenador pequeño: la nota de inicio pasa encima de la pantalla", "Ordenador pequeño: menos espacio, 2 columnas", "Tableta: los textos se apilan", "Móvil: una columna, margen de 20 px"],
+ "states":["Normal", "Ratón encima", "Teclado"],
+ "filterStates":["Elegido", "Normal"],
+ "components":{"button": ["Botón", "Negro para la acción principal, contorno para la siguiente."], "states": ["Estados", "Un botón reacciona al ratón y sigue visible con el teclado."], "link": ["Enlace", "Rosa oscuro, con una flecha. ↗ avisa de una pestaña nueva."], "tags": ["Etiquetas y filtros", "Una etiqueta informa. Un filtro se puede pulsar."], "head": ["Título de sección", "Una línea rosa y luego dos líneas: la idea en negro, el resto en gris."], "note": ["Nota a lápiz", "Un comentario corto, nunca una información imprescindible."], "folder": ["Carpeta", "Se abre al pasar el ratón y muestra el camino del boceto a la pantalla."], "card": ["Tarjeta", "La imagen crece un poco al pasar el ratón. El color viene del proyecto."], "compare": ["Control boceto / pantalla", "Se mueve con el ratón, con el dedo o con las flechas del teclado."]},
+ "noteSample":"todo empieza aquí",
+ "headSample":["Método", ["Del boceto", "a la pantalla."]],
+ "replay":"Repetir",
+ "motionDemo":["Aparición", "El bloque sube 24 px y se hace visible."],
+ "curve":"Curva: salida rápida, llegada suave",
+ "durations":[["0,2 s", "Cambio de color"], ["0,4 s", "Imagen de una tarjeta"], ["0,5 s", "Hojas de una carpeta"], ["0,6 s", "Aparición de un bloque"], ["0,8 s", "Entrada del ordenador"]],
+ "reduced":"Si tu dispositivo pide menos animaciones, el sitio no muestra ninguna.",
+ "access":[["Contraste", "Los textos pequeños alcanzan al menos 4,5:1, sobre blanco y sobre gris."], ["Teclado", "El menú, las tarjetas y el control se usan sin ratón. Un contorno rosa muestra dónde estás."], ["Táctil", "Los enlaces tienen una zona táctil más grande que su texto."], ["Lectores de pantalla", "Las imágenes de proyectos están descritas. La decoración se ignora."], ["Idiomas", "El sitio existe en francés, inglés y español."]]}
 }
