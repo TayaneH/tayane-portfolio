@@ -15,6 +15,12 @@
   };
 
 
+  // Adresse propre : /fr/index.html devient /fr/
+  if (location.pathname.endsWith('/index.html')) {
+    history.replaceState(null, '', location.pathname.slice(0, -'index.html'.length) + location.search + location.hash);
+  }
+
+
   // Menu mobile
   const burger = $('.site-header__burger');
   const menu = $('.site-header__menu');

@@ -9,7 +9,15 @@ const base = cfg.siteUrl.replace(/\/$/, '');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/'/g, '’');
 const br = s => esc(s).replace(/\n/g, '<br>');
 const percent = (a, b) => +(a / b * 100).toFixed(3) + '%';
-const ASSETS = '../assets/';
+const ASSETS = '/assets/';
+
+// Adresse d'une page, sans .html : /fr/, /fr/projets/, /fr/projets/canalis/
+const IN_PROJECTS = ['canalis', 'alba', 'quai', 'logos', 'graphisme'];
+const pagePath = (lang, id) => {
+  const { slugs } = T[lang];
+  if (id === 'home') return `/${lang}/`;
+  return `/${lang}/${IN_PROJECTS.includes(id) ? slugs.projets + '/' : ''}${slugs[id]}/`;
+};
 // Numéro de version : change avec le CSS ou le JS, pour que le navigateur ne garde pas une ancienne copie.
 const VER = createHash('sha1').update(fs.readFileSync(new URL('src/style.css', import.meta.url))).update(fs.readFileSync(new URL('src/app.js', import.meta.url))).digest('hex').slice(0, 8);
 
@@ -93,7 +101,7 @@ const albaLogo = (x, y, w, size, alt) => `
 
 function page(lang, id) {
   const t = T[lang], ui = t.ui, alt = t.alt;
-  const href = (target, l = lang) => `${l === lang ? '' : `../${l}/`}${T[l].slugs[target]}.html`;
+  const href = (target, l = lang) => pagePath(l, target);
   const hidden = text => `<span class="visually-hidden"> ${text}</span>`;
   const NEW_TAB = 'target="_blank" rel="noopener"';
 
@@ -943,8 +951,8 @@ function page(lang, id) {
   /* Document complet */
 
   const [title, description] = t.meta[id];
-  const pageUrl = l => base ? `${base}/${l}/${T[l].slugs[id]}.html` : `../${l}/${T[l].slugs[id]}.html`;
-  const shareImage = `${base ? base + '/' : '../'}assets/og/${lang}-${['privacy', 'system'].includes(id) ? 'home' : id}.jpg`;
+  const pageUrl = l => base + pagePath(l, id);
+  const shareImage = `${base}/assets/og/${lang}-${['privacy', 'system'].includes(id) ? 'home' : id}.jpg`;
   const locale = { fr: 'fr_BE', en: 'en_GB', es: 'es_ES' }[lang];
   const mainClass = 'page__main' + (['canalis', 'alba', 'quai'].includes(id) ? ` halo halo--page halo--${id}` : '');
 
@@ -994,15 +1002,30 @@ function page(lang, id) {
 </html>`;
 }
 
-// Écriture des fichiers dans site/
+// Ancienne adresse (/fr/projets.html) : renvoie vers la nouvelle, pour ne casser aucun lien déjà partagé.
+const redirect = (lang, url) => `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <title>Tayane Higuet · UX/UI Designer</title>
+  <link rel="canonical" href="${base}${url}">
+  <script>location.replace('${url}' + location.hash)</script>
+  <meta http-equiv="refresh" content="0;url=${url}">
+</head>
+<body><a href="${url}">Tayane Higuet</a></body>
+</html>`;
+
+// Écriture des fichiers dans site/ : chaque page est un dossier avec son index.html
 for (const lang of LANGS) {
-  fs.mkdirSync(new URL(lang + '/', OUT), { recursive: true });
   for (const id of Object.keys(T[lang].slugs)) {
-    fs.writeFileSync(new URL(`${lang}/${T[lang].slugs[id]}.html`, OUT), format(page(lang, id)));
+    const url = pagePath(lang, id), folder = new URL(url.slice(1), OUT);
+    fs.mkdirSync(folder, { recursive: true });
+    fs.writeFileSync(new URL('index.html', folder), format(page(lang, id)));
+    if (id !== 'home') fs.writeFileSync(new URL(`${lang}/${T[lang].slugs[id]}.html`, OUT), redirect(lang, url));
   }
 }
 fs.copyFileSync(new URL('src/style.css', import.meta.url), new URL('assets/style.css', OUT));
 fs.copyFileSync(new URL('src/app.js', import.meta.url), new URL('assets/app.js', OUT));
 fs.writeFileSync(new URL('assets/svg/favicon.svg', OUT), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1d1d1f"/><path d="M8 9h16M16 9v15" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="23.5" cy="23" r="2.2" fill="#e8369c"/></svg>`);
-fs.writeFileSync(new URL('index.html', OUT), `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Tayane Higuet · UX/UI Designer</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>var l=(navigator.language||'fr').slice(0,2);location.replace((/^(en|es)$/.test(l)?l:'fr')+'/index.html')</script><noscript><meta http-equiv="refresh" content="0;url=fr/index.html"></noscript><p><a href="fr/index.html">Français</a> · <a href="en/index.html" lang="en">English</a> · <a href="es/index.html" lang="es">Español</a></p></html>`);
+fs.writeFileSync(new URL('index.html', OUT), `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Tayane Higuet · UX/UI Designer</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>var l=(navigator.language||'fr').slice(0,2);location.replace('/'+(/^(en|es)$/.test(l)?l:'fr')+'/')</script><noscript><meta http-equiv="refresh" content="0;url=/fr/"></noscript><p><a href="/fr/">Français</a> · <a href="/en/" lang="en">English</a> · <a href="/es/" lang="es">Español</a></p></html>`);
 console.log(`OK : ${LANGS.reduce((total, lang) => total + Object.keys(T[lang].slugs).length, 0)} pages`);
